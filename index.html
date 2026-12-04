@@ -622,6 +622,8 @@ function glassName(g){return({vaas:"Vaasje",tulip:"Tulpglas",chalice:"Bokaal",we
 function boardName(c){return(BOARDS.find(x=>x.c===c)||{}).t||"";}
 
 $("#surprise").addEventListener("click",()=>{
+ const rq=regieGet();
+ while(rq.length){const id=rq.shift();regieSet(rq);if(B.some(b=>b.id===id)){openBeer(id,{shuffle:true});return;}}
  const q=state.q.trim().toLowerCase();const mood=MOODS.find(m=>m.k===state.mood);
  let pool=B.filter(b=>matches(b,q)&&(!mood||mood.has(b)));if(!pool.length)pool=B;
  openBeer(pool[Math.floor(Math.random()*pool.length)].id,{shuffle:true});
@@ -633,6 +635,42 @@ document.addEventListener("click",e=>{
 });
 
 render();
+/* ---------- regie: verborgen, alleen op een toestel dat de kaart met #regie opent ----------
+   Daar kies je vooraf tot 5 bieren; de eerstvolgende keren 'Verras me' tonen die, daarna weer willekeurig.
+   De keuze staat alleen in de browser van dat toestel. */
+const RK="pallieter-regie";
+function regieGet(){try{const a=JSON.parse(localStorage.getItem(RK)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function regieSet(a){try{a.length?localStorage.setItem(RK,JSON.stringify(a)):localStorage.removeItem(RK)}catch(e){}}
+function regieOpen(){
+ let sel=regieGet().filter(id=>B.some(b=>b.id===id)).slice(0,5);
+ const st=document.createElement("style");st.textContent=`.rg{position:fixed;inset:0;z-index:999;background:#0b0d0c;color:var(--letter);font-family:var(--font-board);display:flex;flex-direction:column;padding:16px;gap:10px}
+.rg h2{margin:0;font-size:20px;text-transform:uppercase;letter-spacing:.05em}.rg p{margin:0;color:var(--letter-dim);font-size:14px}
+.rg ol{margin:0;padding-left:22px;min-height:24px}.rg li{padding:4px 0;cursor:pointer}.rg li::after{content:" ✕";color:var(--cherry)}
+.rg input{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid #fff3;background:#000;color:inherit}
+.rg .ls{flex:1;overflow:auto;border-top:1px solid #fff2}.rg .ls button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 4px;background:none;border:0;border-bottom:1px solid #fff1;color:inherit;cursor:pointer}
+.rg .ls button:disabled{opacity:.35}.rg .row{display:flex;gap:8px}.rg .row button{flex:1;font:inherit;font-weight:700;padding:12px;border-radius:8px;border:0;cursor:pointer}
+.rg .ok{background:var(--amber);color:#2a1406}.rg .no{background:#333;color:var(--letter)}`;
+ const d=document.createElement("div");d.className="rg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Regie");
+ d.innerHTML=`<h2>Regie · Verras me</h2><p>Kies tot 5 bieren. De volgende keren 'Verras me' op dit toestel tonen ze in deze volgorde, daarna weer willekeurig.</p>
+ <ol id="rgSel"></ol><input id="rgQ" type="search" placeholder="Zoek een bier…" autocomplete="off"><div class="ls" id="rgL"></div>
+ <div class="row"><button class="no" id="rgClr" type="button">Wissen</button><button class="ok" id="rgOk" type="button">Opslaan</button></div>`;
+ document.body.append(st,d);
+ const nm=id=>(B.find(b=>b.id===id)||{}).n||id;
+ const draw=()=>{
+  d.querySelector("#rgSel").innerHTML=sel.map((id,i)=>`<li data-i="${i}">${nm(id)}</li>`).join("");
+  const q=d.querySelector("#rgQ").value.trim().toLowerCase();
+  d.querySelector("#rgL").innerHTML=B.filter(b=>!q||b.n.toLowerCase().includes(q)).map(b=>`<button type="button" data-id="${b.id}" ${sel.length>=5||sel.includes(b.id)?"disabled":""}>${b.n}</button>`).join("");
+ };
+ d.querySelector("#rgSel").addEventListener("click",e=>{const li=e.target.closest("li");if(li){sel.splice(+li.dataset.i,1);draw();}});
+ d.querySelector("#rgL").addEventListener("click",e=>{const bt=e.target.closest("button");if(bt&&sel.length<5){sel.push(bt.dataset.id);draw();}});
+ d.querySelector("#rgQ").addEventListener("input",draw);
+ const close=()=>{d.remove();st.remove();history.replaceState(null,"",location.pathname+location.search);};
+ d.querySelector("#rgClr").addEventListener("click",()=>{sel=[];regieSet([]);close();});
+ d.querySelector("#rgOk").addEventListener("click",()=>{regieSet(sel);close();});
+ draw();
+}
+if(location.hash==="#regie")regieOpen();
+addEventListener("hashchange",()=>{if(location.hash==="#regie"&&!document.querySelector(".rg"))regieOpen();});
 })();
 </script>
 </body>
