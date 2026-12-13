@@ -37,6 +37,7 @@ Alles staat in één bestand: `index.html`. De bieren staan in de lijst `const B
 | `foam` | optioneel: kleur van het schuim |
 | `cloudy` | optioneel `1` bij troebel bier |
 | `g` | glas: `vaas`, `tulip`, `chalice`, `weizen`, `pint`, `tumbler`, `teku`, `flute`, `ballon`, `kwak` |
+| `img` | optioneel: bestandsnaam van een etiket (bijvoorbeeld `"herkenrode-cister.jpg"` in de hoofdmap); de kaart toont dan het etiket in plaats van het glas |
 | `pr` | smaakprofiel 0–5: `[bitter, zoet, vol, fruit, zuur, geroosterd]` |
 | `m` | stemmingen: `fris`, `donker`, `fruit`, `hop` |
 | `tr` | optioneel `1` bij een erkende trappist |
