@@ -243,6 +243,9 @@ mark{background:var(--amber);color:#1d1006;text-shadow:none;border-radius:2px;pa
       </div>
     </div>
   </header>
+  <figure class="promo" id="promo-kerstmenu">
+    <img src="kerstmenu.jpg" width="840" height="1189" loading="lazy" alt="Pallieter Kerstbieren-menu 2026. 1: Winter Blond, 7,5%, 5,75 euro. 2: Kapittel Winter, 7,5%, 5,75 euro. 3: Bon Secours Noël, 9%, 5,75 euro. 4: St. Bernardus Christmas Ale, 10%, 5,75 euro. 5: La Trappe Quadrupel Special Edition, 10,5%, 6,25 euro. Het complete kerstbieren-menu, alle vijf kerstbieren: 27,50 euro. Proost en fijne feestdagen!">
+  </figure>
   <figure class="promo" id="promo-sr">
     <img src="seriousrequest.jpg" width="840" height="1184" loading="eager" alt="Ook dit jaar steunen wij Serious Request! Van 1 tot en met 24 december kunnen er weer plaatjes aangevraagd worden: 1 euro per plaatje, of 5 euro en we zetten hem weer af. De opbrengst gaat dit jaar naar de Brandwondenstichting.">
   </figure>
@@ -290,6 +293,8 @@ mark{background:var(--amber);color:#1d1006;text-shadow:none;border-radius:2px;pa
 <div id="modalRoot"></div>
 
 <script>
+/* Kerstbieren-menu alleen op de proefavond: zaterdag 19 december 2026 (tot 20 december 06.00 uur) */
+{const n=new Date();if(n<new Date(2026,11,19)||n>=new Date(2026,11,20,6)){const km=document.getElementById("promo-kerstmenu");if(km)km.remove()}}
 /* Serious Request-kaartje verdwijnt vanzelf na 24 december 2026 */
 if(new Date()>=new Date(2026,11,25)){const sr=document.getElementById("promo-sr");if(sr)sr.remove()}
 /* Pubquiz-poster verdwijnt vanzelf na de quiz (13 december 2026) */
