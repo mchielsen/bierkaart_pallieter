@@ -249,8 +249,8 @@ mark{background:var(--amber);color:#1d1006;text-shadow:none;border-radius:2px;pa
   <figure class="promo" id="promo-sr">
     <img src="seriousrequest.jpg" width="840" height="1184" loading="eager" alt="Ook dit jaar steunen wij Serious Request! Van 1 tot en met 24 december kunnen er weer plaatjes aangevraagd worden: 1 euro per plaatje, of 5 euro en we zetten hem weer af. De opbrengst gaat dit jaar naar de Brandwondenstichting.">
   </figure>
-  <figure class="promo" id="promo">
-    <img src="pubquiz.jpg" width="840" height="1184" loading="eager" alt="Pallieters Pubquiz: zondag 13 december, aanvang 14.00 uur. Teams van minimaal 2 en maximaal 4 personen, inschrijfgeld 2,50 euro per persoon. Inschrijven uiterlijk 10 december aan de bar.">
+  <figure class="promo" id="promo-kerstwens">
+    <img src="kerstwens.jpg" width="840" height="1184" loading="eager" alt="We wish you a Merry X-mas and a Happy New Year. Openingstijden voor de feestdagen: 24 december 19.30 tot 01.00 uur. Eerste Kerstdag gesloten. Tweede Kerstdag 19.30 tot 02.00 uur. Oud en Nieuw gesloten. 1 januari 20.30 tot 01.00 uur. Biercafé Pallieter.">
   </figure>
   <figure class="promo" id="promo-kerst">
     <img src="kerstbieren.jpg" width="840" height="1184" loading="eager" alt="Pallieters Traditionele Kerstbieren-proefavond: zaterdag 19 december, aanvang 21.00 uur. 5 kerstbieren van de tap, 27,50 euro per persoon. Inschrijven uiterlijk 16 december.">
@@ -297,8 +297,8 @@ mark{background:var(--amber);color:#1d1006;text-shadow:none;border-radius:2px;pa
 {const n=new Date();if(n<new Date(2026,11,19)||n>=new Date(2026,11,20,6)){const km=document.getElementById("promo-kerstmenu");if(km)km.remove()}}
 /* Serious Request-kaartje verdwijnt vanzelf na 24 december 2026 */
 if(new Date()>=new Date(2026,11,25)){const sr=document.getElementById("promo-sr");if(sr)sr.remove()}
-/* Pubquiz-poster verdwijnt vanzelf na de quiz (13 december 2026) */
-if(new Date()>=new Date(2026,11,14)){const pq=document.getElementById("promo");if(pq)pq.remove()}
+/* Kerstwens met openingstijden verdwijnt vanzelf na 1 januari 2027 */
+if(new Date()>=new Date(2027,0,2,6)){const kw=document.getElementById("promo-kerstwens");if(kw)kw.remove()}
 /* Kerstbierenposter verdwijnt vanzelf na de proefavond (19 december 2026) */
 if(new Date()>=new Date(2026,11,20)){const kp=document.getElementById("promo-kerst");if(kp)kp.remove()}
 (function(){
