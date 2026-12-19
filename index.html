@@ -673,7 +673,7 @@ function toon(tekst,metKnop,onJa){
  if(metKnop)d.querySelector(".ja").addEventListener("click",function(){d.remove();onJa();});
 }
 if(ios){
- setTimeout(function(){toon("Tik op "+deel+" en kies \u2018Zet op beginscherm\u2019.",false);},4000);
+ setTimeout(function(){toon("Tik op "+deel+", zo nodig op \u2018Toon meer\u2019, en kies \u2018Zet op beginscherm\u2019.",false);},4000);
 }else{
  var uitgesteld=null;
  window.addEventListener("beforeinstallprompt",function(e){
