@@ -643,5 +643,50 @@ document.addEventListener("click",e=>{
 render();
 })();
 </script>
+<script>
+/* Installatiebalkje: alleen op telefoon, niet als de kaart al op het beginscherm staat; wegklikken = niet meer tonen */
+(function(){
+"use strict";
+var KEY="pallieter-install-weg";
+function weg(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
+function onthoud(){try{localStorage.setItem(KEY,"1")}catch(e){}}
+var installed=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+if(installed||weg())return;
+var ua=navigator.userAgent||"";
+var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var st=document.createElement("style");
+st.textContent=".inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:12px;background:#1b201d;color:var(--letter,#f2ede2);border:1px solid #ffffff1f;box-shadow:0 10px 30px #0009;font:15px/1.35 var(--font-board,Arial,sans-serif);animation:instin .35s ease-out both}"+
+".inst img{width:40px;height:40px;border-radius:9px;flex:none}"+
+".inst p{margin:0;flex:1;min-width:0}.inst b{display:block;font-weight:750}"+
+".inst svg{vertical-align:-3px}"+
+".inst .ja{flex:none;border:0;border-radius:8px;padding:10px 12px;background:var(--amber,#eaa83d);color:#2a1406;font:inherit;font-weight:750;cursor:pointer}"+
+".inst .x{flex:none;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--letter-dim,#a6aba3);font-size:22px;line-height:1;cursor:pointer}"+
+"@keyframes instin{from{transform:translateY(20px);opacity:0}}@media (prefers-reduced-motion:reduce){.inst{animation:none}}";
+var deel='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Delen"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+function toon(tekst,metKnop,onJa){
+ if(document.querySelector(".inst"))return;
+ document.head.appendChild(st);
+ var d=document.createElement("div");d.className="inst";d.setAttribute("role","dialog");d.setAttribute("aria-label","Bierkaart als app");
+ d.innerHTML='<img src="apple-touch-icon.png?v=3" alt=""><p><b>Bierkaart als app?</b>'+tekst+'</p>'+(metKnop?'<button class="ja" type="button">Installeren</button>':'')+'<button class="x" type="button" aria-label="Sluiten">×</button>';
+ document.body.appendChild(d);
+ d.querySelector(".x").addEventListener("click",function(){onthoud();d.remove();});
+ if(metKnop)d.querySelector(".ja").addEventListener("click",function(){d.remove();onJa();});
+}
+if(ios){
+ setTimeout(function(){toon("Tik op "+deel+" en kies \u2018Zet op beginscherm\u2019.",false);},4000);
+}else{
+ var uitgesteld=null;
+ window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();uitgesteld=e;
+  setTimeout(function(){toon("Zet hem op je beginscherm.",true,function(){
+   if(!uitgesteld)return;uitgesteld.prompt();
+   if(uitgesteld.userChoice)uitgesteld.userChoice.then(function(c){if(c&&c.outcome==="dismissed")onthoud();}).catch(function(){});
+   uitgesteld=null;
+  });},4000);
+ });
+ window.addEventListener("appinstalled",function(){onthoud();var d=document.querySelector(".inst");if(d)d.remove();});
+}
+})();
+</script>
 </body>
 </html>
